@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T-BEAUTY HUB — Integrating Thailand's Beauty Industry Value Chain</title>
+    <meta name="description" content="T-Beauty Hub: Integrating Thailand's Beauty Industry Value Chain for National Security. NDC Executive Program Class 3.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    navy: '#0F172A',
+                    'navy-light': '#1E293B',
+                    teal: '#14B8A6',
+                    'teal-dark': '#0D9488',
+                    gold: '#D4A843',
+                    'off-white': '#F8FAFC',
+                },
+                fontFamily: {
+                    serif: ['Playfair Display', 'Georgia', 'serif'],
+                    sans: ['Inter', 'system-ui', 'sans-serif'],
+                }
+            }
+        }
+    }
+    </script>
+
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html {
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: #0F172A;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        .snap-section {
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255,255,255,0.04);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .glass-strong {
+            background: rgba(255,255,255,0.07);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+
+        /* Gradient text */
+        .gradient-text-teal {
+            background: linear-gradient(135deg, #14B8A6, #2DD4BF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gradient-text-gold {
+            background: linear-gradient(135deg, #D4A843, #F0C45A);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gradient-text-hero {
+            background: linear-gradient(135deg, #F8FAFC 0%, #D4A843 50%, #14B8A6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Hero background */
+        .hero-bg {
+            background: linear-gradient(180deg,
+                rgba(15,23,42,0.40) 0%,
+                rgba(15,23,42,0.70) 40%,
+                rgba(15,23,42,0.92) 100%
+            ), url('https://images.unsplash.com/photo-1560750588-73207b1ef5b8?w=1920&q=80') center/cover no-repeat;
+        }
+
+        /* Why This Matters — cinematic photo bg */
+        .bg-why {
+            background:
+                linear-gradient(180deg,
+                    rgba(15,23,42,0.30) 0%,
+                    rgba(15,23,42,0.55) 35%,
+                    rgba(15,23,42,0.88) 70%,
+                    rgba(15,23,42,0.96) 100%
+                ),
+                url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1920&q=80') center 30%/cover no-repeat;
+        }
+
+        .stat-glow {
+            text-shadow: 0 0 80px rgba(20,184,166,0.3), 0 0 160px rgba(20,184,166,0.1);
+        }
+
+        .threat-pill {
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .threat-pill:hover {
+            transform: translateY(-2px) scale(1.03);
+            background: rgba(255,255,255,0.08);
+        }
+
+        /* Section backgrounds */
+        .bg-section-lab {
+            background: linear-gradient(90deg,
+                rgba(15,23,42,0.15) 0%,
+                rgba(15,23,42,0.95) 50%
+            ), url('https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=1200&q=80') left center/cover no-repeat;
+        }
+
+        .bg-section-clinic {
+            background: linear-gradient(90deg,
+                rgba(15,23,42,0.15) 0%,
+                rgba(15,23,42,0.95) 50%
+            ), url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200&q=80') left center/cover no-repeat;
+        }
+
+        .bg-section-global {
+            background: linear-gradient(90deg,
+                rgba(15,23,42,0.15) 0%,
+                rgba(15,23,42,0.95) 50%
+            ), url('https://images.unsplash.com/photo-1436491865332-7a61a109db05?w=1200&q=80') left center/cover no-repeat;
+        }
+
+        .bg-section-sez {
+            background: linear-gradient(180deg,
+                rgba(15,23,42,0.85) 0%,
+                rgba(15,23,42,0.95) 100%
+            ), url('https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=1920&q=80') center/cover no-repeat;
+        }
+
+        .bg-section-tmbs {
+            background: linear-gradient(180deg,
+                rgba(15,23,42,0.85) 0%,
+                rgba(15,23,42,0.95) 100%
+            ), url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1920&q=80') center/cover no-repeat;
+        }
+
+        .bg-section-tbeauty {
+            background: linear-gradient(180deg,
+                rgba(15,23,42,0.85) 0%,
+                rgba(15,23,42,0.95) 100%
+            ), url('https://images.unsplash.com/photo-1540555700478-4be289fbec6d?w=1920&q=80') center/cover no-repeat;
+        }
+
+        /* Animated gradient background for closing */
+        .animated-gradient {
+            background: linear-gradient(135deg, #0F172A, #0D9488, #0F172A, #1E293B);
+            background-size: 400% 400%;
+            animation: gradientShift 12s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating particles for closing section */
+        .particles {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(20,184,166,0.3);
+            border-radius: 50%;
+            animation: float linear infinite;
+        }
+
+        .particle:nth-child(1)  { left: 10%; animation-duration: 18s; animation-delay: 0s; width: 3px; height: 3px; }
+        .particle:nth-child(2)  { left: 20%; animation-duration: 22s; animation-delay: 2s; width: 5px; height: 5px; background: rgba(212,168,67,0.2); }
+        .particle:nth-child(3)  { left: 35%; animation-duration: 16s; animation-delay: 4s; }
+        .particle:nth-child(4)  { left: 50%; animation-duration: 20s; animation-delay: 1s; width: 6px; height: 6px; }
+        .particle:nth-child(5)  { left: 65%; animation-duration: 24s; animation-delay: 3s; background: rgba(212,168,67,0.15); }
+        .particle:nth-child(6)  { left: 75%; animation-duration: 17s; animation-delay: 5s; width: 3px; height: 3px; }
+        .particle:nth-child(7)  { left: 85%; animation-duration: 21s; animation-delay: 2s; width: 5px; height: 5px; }
+        .particle:nth-child(8)  { left: 45%; animation-duration: 19s; animation-delay: 6s; background: rgba(212,168,67,0.2); }
+        .particle:nth-child(9)  { left: 5%;  animation-duration: 23s; animation-delay: 1s; }
+        .particle:nth-child(10) { left: 90%; animation-duration: 15s; animation-delay: 4s; width: 4px; height: 4px; }
+
+        @keyframes float {
+            0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+            10%  { opacity: 1; }
+            90%  { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        /* Scroll indicator bounce */
+        .scroll-indicator {
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(12px); }
+        }
+
+        /* Flow line connector */
+        .flow-line {
+            position: relative;
+        }
+
+        .flow-line::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #14B8A6, #D4A843);
+            z-index: 0;
+            transform: translateY(-50%);
+        }
+
+        /* Counter animation */
+        .counter-value {
+            transition: all 0.3s ease;
+        }
+
+        /* Threat card colored borders */
+        .threat-red    { border-top: 3px solid #EF4444; }
+        .threat-amber  { border-top: 3px solid #F59E0B; }
+        .threat-blue   { border-top: 3px solid #3B82F6; }
+
+        /* Dot navigation */
+        .dot-nav {
+            position: fixed;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .dot-nav a {
+            display: block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(148,163,184,0.3);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .dot-nav a.active {
+            background: #14B8A6;
+            box-shadow: 0 0 10px rgba(20,184,166,0.5);
+            transform: scale(1.3);
+        }
+
+        .dot-nav a:hover {
+            background: rgba(148,163,184,0.7);
+            transform: scale(1.2);
+        }
+
+        .dot-nav a .tooltip {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(15,23,42,0.95);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #F8FAFC;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .dot-nav a:hover .tooltip {
+            opacity: 1;
+        }
+
+        /* Chart containers */
+        .chart-container {
+            position: relative;
+            min-height: 320px;
+            width: 100%;
+        }
+
+        @media (min-width: 1024px) {
+            .chart-container { min-height: 380px; }
+        }
+
+        /* 3D Chart Container */
+        .chart-3d-wrapper {
+            perspective: 900px;
+            perspective-origin: 50% 40%;
+        }
+
+        .chart-3d-inner {
+            transform: rotateX(12deg) rotateY(-4deg);
+            transform-style: preserve-3d;
+            animation: chartFloat 6s ease-in-out infinite;
+            position: relative;
+        }
+
+        @keyframes chartFloat {
+            0%, 100% { transform: rotateX(12deg) rotateY(-4deg) translateZ(0); }
+            50%      { transform: rotateX(10deg) rotateY(-2deg) translateZ(12px); }
+        }
+
+        .chart-3d-inner::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 10%;
+            right: 10%;
+            height: 20px;
+            background: radial-gradient(ellipse, rgba(20,184,166,0.15) 0%, transparent 70%);
+            filter: blur(8px);
+            transform: rotateX(60deg);
+        }
+
+        .glow-line {
+            filter: drop-shadow(0 0 8px rgba(20,184,166,0.5)) drop-shadow(0 0 24px rgba(20,184,166,0.2));
+        }
+
+        /* Pulse dot on chart */
+        .chart-pulse-dot {
+            animation: pulseDot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(20,184,166,0.6); }
+            50%      { box-shadow: 0 0 0 12px rgba(20,184,166,0); }
+        }
+
+        /* Timeline */
+        .timeline-line {
+            position: absolute;
+            left: 24px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, #14B8A6, #0D9488, rgba(13,148,136,0.2));
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 16px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #14B8A6;
+            border: 3px solid #0F172A;
+            z-index: 2;
+        }
+
+        /* Security dimension card */
+        .dimension-card {
+            border-top: 3px solid #14B8A6;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .dimension-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(20,184,166,0.15);
+        }
+
+        /* Print styles */
+        @media print {
+            html { scroll-snap-type: none; }
+            .snap-section { min-height: auto !important; page-break-after: always; padding: 40px 20px; }
+            .dot-nav { display: none; }
+            body { background: white; color: #1a1a1a; }
+            .glass, .glass-strong { background: #f0f0f0; border: 1px solid #ccc; }
+            canvas { max-height: 300px; }
+        }
+
+        @media (max-width: 768px) {
+            html { scroll-snap-type: none; }
+            .dot-nav { display: none; }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0F172A; }
+        ::-webkit-scrollbar-thumb { background: rgba(20,184,166,0.3); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(20,184,166,0.5); }
+    </style>
+</head>
+<body class="bg-navy font-sans text-off-white antialiased">
+
+<!-- Dot Navigation -->
+<nav class="dot-nav" id="dotNav">
+    <?php
+    $sections = [
+        'hero' => 'T-Beauty Hub',
+        'why' => 'Why This Matters',
+        'upstream' => 'Upstream Threat',
+        'midstream' => 'Midstream Threat',
+        'downstream' => 'Downstream Threat',
+        'strategy' => 'Strategy Overview',
+        'sez' => 'Medical Innovation SEZ',
+        'tmbs' => 'TMBS Standard',
+        'tbeauty' => 'T-Beauty Brand',
+        'security' => 'National Security',
+        'impact' => 'Impact & Outcomes',
+        'closing' => 'Thank You',
+    ];
+    foreach ($sections as $id => $label): ?>
+        <a href="#<?= $id ?>" data-section="<?= $id ?>">
+            <span class="tooltip"><?= $label ?></span>
+        </a>
+    <?php endforeach; ?>
+</nav>
+
+<!-- ============================================================
+     SECTION 1: HERO
+     ============================================================ -->
+<section id="hero" class="snap-section min-h-screen relative flex items-center justify-center hero-bg">
+    <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
+        <p data-aos="fade-down" data-aos-delay="200" class="text-sm tracking-[0.35em] uppercase text-teal font-medium mb-8">
+            NDC Executive Program Class 3 &nbsp;|&nbsp; Group Phet (Diamond)
+        </p>
+        <h1 data-aos="fade-up" data-aos-delay="400" class="font-serif font-bold text-6xl md:text-7xl lg:text-8xl xl:text-9xl tracking-wider mb-6 gradient-text-hero leading-tight">
+            T-BEAUTY HUB
+        </h1>
+        <p data-aos="fade-up" data-aos-delay="600" class="text-lg md:text-xl lg:text-2xl text-slate-300 font-light max-w-3xl mx-auto leading-relaxed mb-10">
+            Integrating Thailand's Beauty Industry Value Chain<br class="hidden md:block"> for National Security
+        </p>
+        <div data-aos="fade-up" data-aos-delay="800" class="space-y-2 text-slate-400">
+            <p class="text-base font-medium text-off-white">Dr. Panthanon Thanjiranarakorn <span class="text-teal">(0485)</span></p>
+            <p class="text-sm">Managing Director — The Phu Bangkok Clinic</p>
+        </div>
+    </div>
+
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 scroll-indicator">
+        <a href="#why" class="flex flex-col items-center gap-2 text-slate-500 hover:text-teal transition-colors">
+            <span class="text-xs tracking-widest uppercase">Scroll</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </a>
+    </div>
+</section>
+
+<!-- ============================================================
+     SECTION 2: WHY THIS MATTERS
+     ============================================================ -->
+<section id="why" class="snap-section min-h-screen relative flex flex-col items-center justify-center bg-why">
+    <!-- Center: The One Big Number -->
+    <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
+        <p data-aos="fade-down" data-aos-duration="600" class="text-sm tracking-[0.4em] uppercase text-teal/80 font-medium mb-10">
+            Why This Matters
+        </p>
+
+        <div data-aos="zoom-in" data-aos-delay="200" data-aos-duration="1000" class="stat-glow mb-4">
+            <span class="font-serif text-8xl md:text-9xl lg:text-[11rem] xl:text-[13rem] font-bold gradient-text-teal leading-none tracking-tight">
+                25–30B
+            </span>
+        </div>
+
+        <p data-aos="fade-up" data-aos-delay="500" class="text-xl md:text-2xl lg:text-3xl text-slate-300/90 font-light tracking-wide mb-3">
+            Thai Baht Industry Value
+        </p>
+
+        <p data-aos="fade-up" data-aos-delay="700" class="text-base md:text-lg text-slate-500 font-light max-w-xl mx-auto">
+            A strategic asset facing <span class="text-gold font-medium">3 critical threats</span>
+        </p>
+    </div>
+
+    <!-- Bottom: Minimal Threat Pills -->
+    <div class="absolute bottom-12 md:bottom-16 left-0 right-0 z-10 px-6">
+        <div class="flex flex-col md:flex-row items-center justify-center gap-3 md:gap-5 max-w-3xl mx-auto">
+            <div data-aos="fade-up" data-aos-delay="900" class="threat-pill glass flex items-center gap-3 rounded-full px-6 py-3 w-full md:w-auto justify-center">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-500 flex-shrink-0"></span>
+                <span class="text-sm text-slate-300 font-medium">Import Dependency</span>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="1000" class="threat-pill glass flex items-center gap-3 rounded-full px-6 py-3 w-full md:w-auto justify-center">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500 flex-shrink-0"></span>
+                <span class="text-sm text-slate-300 font-medium">Quality Standards Gap</span>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="1100" class="threat-pill glass flex items-center gap-3 rounded-full px-6 py-3 w-full md:w-auto justify-center">
+                <span class="w-2.5 h-2.5 rounded-full bg-blue-500 flex-shrink-0"></span>
+                <span class="text-sm text-slate-300 font-medium">Global Competition</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     SECTION 3: UPSTREAM THREAT
+     ============================================================ -->
+<section id="upstream" class="snap-section min-h-screen bg-navy relative flex items-center bg-section-lab">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 w-full py-20">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="order-2 lg:order-1">&nbsp;</div>
+            <div class="order-1 lg:order-2">
+                <span data-aos="fade-left" class="inline-block px-4 py-1.5 rounded-full text-xs tracking-[0.2em] uppercase font-semibold bg-red-500/10 text-red-400 border border-red-500/20 mb-6">
+                    Upstream Threat
+                </span>
+                <h2 data-aos="fade-left" data-aos-delay="100" class="font-serif text-4xl md:text-5xl font-bold mb-6 leading-tight">
+                    Import<br>Dependency
+                </h2>
+                <div data-aos="fade-left" data-aos-delay="200" class="space-y-4 text-slate-300 text-lg leading-relaxed mb-10">
+                    <p>Thailand <span class="text-off-white font-semibold">cannot produce core beauty products domestically</span>. Fillers, biologics, and high-tech medical devices are nearly <span class="text-red-400 font-bold">100% imported</span>.</p>
+                    <p>Limited technology capability, regulatory frameworks, and R&D investment create a <span class="text-red-400">dangerous dependency</span> on foreign supply chains.</p>
+                </div>
+
+                <!-- Chart -->
+                <div data-aos="fade-up" data-aos-delay="300" class="glass rounded-2xl p-6">
+                    <h4 class="text-sm tracking-[0.15em] uppercase text-slate-400 font-semibold mb-4">Import Dependency Ratio — Medical Beauty Supplies</h4>
+                    <div class="chart-container" style="max-height:320px;">
+                        <canvas id="chartUpstream"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     SECTION 4: MIDSTREAM THREAT
+     ============================================================ -->
+<section id="midstream" class="snap-section min-h-screen bg-navy-light relative flex items-center bg-section-clinic">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 w-full py-20">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="order-2 lg:order-1">&nbsp;</div>
+            <div class="order-1 lg:order-2">
+                <span data-aos="fade-left" class="inline-block px-4 py-1.5 rounded-full text-xs tracking-[0.2em] uppercase font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20 mb-6">
+                    Midstream Threat
+                </span>
+                <h2 data-aos="fade-left" data-aos-delay="100" class="font-serif text-4xl md:text-5xl font-bold mb-6 leading-tight">
+                    Quality Standards<br>Gap
+                </h2>
+                <div data-aos="fade-left" data-aos-delay="200" class="space-y-4 text-slate-300 text-lg leading-relaxed mb-10">
+                    <p>Hospitals hold international accreditation, but beauty clinics have <span class="text-amber-400 font-bold">insufficient oversight</span>.</p>
+                    <p>Ongoing consumer complaints about safety standards erode trust among <span class="text-off-white font-semibold">Thai consumers and international medical tourists</span> alike.</p>
+                    <p>This risks losing Thailand's hard-won <span class="text-amber-400">Medical Hub</span> reputation to competitors.</p>
+                </div>
+
+                <!-- Chart -->
+                <div data-aos="fade-up" data-aos-delay="300" class="glass rounded-2xl p-6">
+                    <h4 class="text-sm tracking-[0.15em] uppercase text-slate-400 font-semibold mb-4">Accreditation Comparison</h4>
+                    <div class="chart-container" style="max-height:320px;">
+                        <canvas id="chartMidstream"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     SECTION 5: DOWNSTREAM THREAT
+     ============================================================ -->
+<section id="downstream" class="snap-section min-h-screen bg-navy relative flex items-center bg-section-global">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 w-full py-20">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="order-2 lg:order-1">&nbsp;</div>
+            <div class="order-1 lg:order-2">
+                <span data-aos="fade-left" class="inline-block px-4 py-1.5 rounded-full text-xs tracking-[0.2em] uppercase font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20 mb-6">
+                    Downstream Threat
+                </span>
+                <h2 data-aos="fade-left" data-aos-delay="100" class="font-serif text-4xl md:text-5xl font-bold mb-6 leading-tight">
+                    Global<br>Competition
+                </h2>
+                <div data-aos="fade-left" data-aos-delay="200" class="space-y-4 text-slate-300 text-lg leading-relaxed mb-10">
+                    <p>Thailand leads ASEAN in medical tourism — but <span class="text-off-white font-semibold">competitors are closing in fast</span>.</p>
+                    <p><span class="text-blue-400 font-bold">South Korea</span>: fastest-growing, leveraging K-Beauty brand globally. <span class="text-blue-400 font-bold">China</span>: a rising star with sustained high growth.</p>
+                    <p>Without proactive strategy, Thailand risks <span class="text-blue-400">losing billions</span> in the next 5–10 years.</p>
+                </div>
+
+                <!-- Chart -->
+                <div data-aos="fade-up" data-aos-delay="300" class="glass rounded-2xl p-6">
+                    <h4 class="text-sm tracking-[0.15em] uppercase text-slate-400 font-semibold mb-4">Medical Tourism Revenue (USD Billion)</h4>
+                    <div class="chart-container" style="max-height:340px;">
+                        <canvas id="chartDownstream"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     SECTION 6: STRATEGY OVERVIEW
+     ============================================================ -->
+<section id="strategy" class="snap-section min-h-screen bg-navy-light relative flex items-center">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 w-full py-20">
+        <div class="text-center mb-16">
+            <p data-aos="fade-up" class="text-sm tracking-[0.3em] uppercase text-teal font-semibold mb-4">The Solution</p>
+            <h2 data-aos="fade-up" data-aos-delay="100" class="font-serif text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
+                From Threat to <span class="gradient-text-gold">Opportunity</span>
+            </h2>
+            <p data-aos="fade-up" data-aos-delay="200" class="text-xl text-slate-400 max-w-2xl mx-auto">
+                A three-level strategy addressing each vulnerability in Thailand's beauty industry value chain.
+            </p>
+        </div>
+
+        <!-- 3 Strategy Cards with flow line -->
+        <div class="relative">
+            <div class="hidden lg:block absolute top-1/2 left-[16.67%] right-[16.67%] h-0.5 bg-gradient-to-r from-teal via-gold to-teal -translate-y-1/2 z-0"></div>
+
+            <div class="grid md:grid-cols-3 gap-8 relative z-10">
+                <!-- Card 1 -->
+                <div data-aos="fade-up" data-aos-delay="100" class="glass-strong rounded-2xl p-8 text-center group hover:bg-white/10 transition-all duration-300">
+                    <div class="w-16 h-16 rounded-full bg-teal/10 border border-teal/30 flex items-center justify-center mx-auto mb-6 group-hover:bg-teal/20 transition-colors">
+                        <svg class="w-8 h-8 text-teal" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"/></svg>
+                    </div>
+                    <span class="text-xs tracking-[0.2em] uppercase text-red-400 font-semibold">Upstream</span>
+                    <h3 class="font-serif text-2xl font-bold mt-2 mb-3">Medical Innovation SEZ</h3>
+                    <p class="text-slate-400 leading-relaxed">Special Economic Zone for medical innovation. Technology transfer & OEM evolving to independent R&D capability.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div data-aos="fade-up" data-aos-delay="250" class="glass-strong rounded-2xl p-8 text-center group hover:bg-white/10 transition-all duration-300">
+                    <div class="w-16 h-16 rounded-full bg-teal/10 border border-teal/30 flex items-center justify-center mx-auto mb-6 group-hover:bg-teal/20 transition-colors">
+                        <svg class="w-8 h-8 text-teal" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+                    </div>
+                    <span class="text-xs tracking-[0.2em] uppercase text-amber-400 font-semibold">Midstream</span>
+                    <h3 class="font-serif text-2xl font-bold mt-2 mb-3">TMBS Standard</h3>
+                    <p class="text-slate-400 leading-relaxed">Thailand Medical Beauty Standard — outcome-based assessment with AI-powered early warning system.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div data-aos="fade-up" data-aos-delay="400" class="glass-strong rounded-2xl p-8 text-center group hover:bg-white/10 transition-all duration-300">
+                    <div class="w-16 h-16 rounded-full bg-teal/10 border border-teal/30 flex items-center justify-center mx-auto mb-6 group-hover:bg-teal/20 transition-colors">
+                        <svg class="w-8 h-8 text-teal" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5a17.92 17.92 0 01-8.716-2.247m0 0A9.015 9.015 0 003 12c0-1.605.42-3.113 1.157-4.418"/></svg>
+                    </div>
+                    <span class="text-xs tracking-[0.2em] uppercase text-blue-400 font-semibold">Downstream</span>
+                    <h3 class="font-serif text-2xl font-bold mt-2 mb-3">T-Beauty Brand</h3>
+                    <p class="text-slate-400 leading-relaxed">International brand built on 3 pillars: Proven Results, Safety Excellence, and Soft Power (T-Wave).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     SECTION 7: SOLUTION 1 — MEDICAL INNOVATION SEZ
+     ============================================================ -->
+<section id="sez" class="snap-section min-h-screen bg-navy relative flex items-center overflow-hidden bg-section-sez">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 w-full py-16">
+        <!-- Header -->
+        <div class="text-center mb-8 lg:mb-10">
+            <span data-aos="fade-up" class="inline-block px-4 py-1.5 rounded-full text-xs tracking-[0.2em] uppercase font-semibold bg-teal/10 text-teal border border-teal/20 mb-5">
+                Solution 1 &mdash; Upstream
+            </span>
+            <h2 data-aos="fade-up" data-aos-delay="100" class="font-serif text-4xl md:text-5xl lg:text-6xl font-bold mb-3 leading-tight">
+                Medical Innovation <span class="gradient-text-teal">SEZ</span>
+            </h2>
+            <p data-aos="fade-up" data-aos-delay="200" class="text-lg text-slate-400 max-w-2xl mx-auto">
+                From import dependency to self-reliant innovation — a 10-year transformation.
+            </p>
+        </div>
+
+        <!-- 3D Chart Area -->
+        <div data-aos="fade-up" data-aos-delay="400" class="chart-3d-wrapper max-w-4xl mx-auto mb-10 lg:mb-12">
+            <div class="chart-3d-inner glass-strong rounded-2xl p-6 md:p-8">
+                <div class="flex items-center justify-between mb-4">
+                    <h4 class="text-xs tracking-[0.2em] uppercase text-slate-500 font-semibold">Domestic Production Capability</h4>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-teal chart-pulse-dot"></span>
+                        <span class="text-xs text-teal font-medium">LIVE PROJECTION</span>
+                    </div>
+                </div>
+                <div style="position:relative; height:340px; width:100%;">
+                    <canvas id="chartSEZ3D"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase Cards (horizontal) -->
+        <div class="grid md:grid-cols-3 gap-4 lg:gap-6 max-w-5xl mx-auto">
+            <div data-aos="fade-up" data-aos-delay="600" class="glass rounded-xl p-5 relative overflow-hidden group hover:bg-white/[0.06] transition-all">
+                <div class="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-teal/60 to-transparent"></div>
+                <span class="text-[10px] tracking-[0.2em] uppercase text-teal/70 font-semibold">Phase 1 — 2025–2028</span>
+                <h4 class="font-serif text-lg font-bold mt-1.5 mb-1">Technology Transfer & OEM</h4>
+                <p class="text-slate-500 text-sm leading-relaxed">Partner with global leaders to localize production.</p>
+                <span class="absolute bottom-3 right-4 font-serif text-4xl font-bold text-white/[0.03] group-hover:text-white/[0.06] transition-colors">01</span>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="700" class="glass rounded-xl p-5 relative overflow-hidden group hover:bg-white/[0.06] transition-all">
+                <div class="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-teal/60 to-transparent"></div>
+                <span class="text-[10px] tracking-[0.2em] uppercase text-teal/70 font-semibold">Phase 2 — 2028–2032</span>
+                <h4 class="font-serif text-lg font-bold mt-1.5 mb-1">Joint R&D Development</h4>
+                <p class="text-slate-500 text-sm leading-relaxed">Build domestic capability through co-development.</p>
+                <span class="absolute bottom-3 right-4 font-serif text-4xl font-bold text-white/[0.03] group-hover:text-white/[0.06] transition-colors">02</span>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="800" class="glass rounded-xl p-5 relative overflow-hidden group hover:bg-white/[0.06] transition-all">
+                <div class="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-gold/60 to-transparent"></div>
+                <span class="text-[10px] tracking-[0.2em] uppercase text-gold/70 font-semibold">Phase 3 — 2032–2035</span>
+                <h4 class="font-serif text-lg font-bold mt-1.5 mb-1">Independent Innovation</h4>
+                <p class="text-slate-500 text-sm leading-relaxed">Self-reliant R&D for fillers, biologics & devices.</p>
+                <span class="absolute bottom-3 right-4 font-serif text-4xl font-bold text-white/[0.03] group-hover:text-white/[0.06] transition-colors">03</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     SECTION 8: SOLUTION 2 — TMBS STANDARD
+     ============================================================ -->
+<section id="tmbs" class="snap-section min-h-screen bg-navy-light relative flex items-center bg-section-tmbs">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 w-full py-20">
+        <div class="text-center mb-16">
+            <span data-aos="fade-up" class="inline-block px-4 py-1.5 rounded-full text-xs tracking-[0.2em] uppercase font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20 mb-6">
+                Solution 2 &mdash; Midstream
+            </span>
+            <h2 data-aos="fade-up" data-aos-delay="100" class="font-serif text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
+                <span class="gradient-text-gold">TMBS</span> Standard
+            </h2>
+            <p data-aos="fade-up" data-aos-delay="200" class="text-xl text-slate-400 max-w-2xl mx-auto">
+                Thailand Medical Beauty Standard — a next-generation framework for quality assurance.
+            </p>
+        </div>
+
+        <!-- 3 Pillars -->
+        <div class="grid md:grid-cols-3 gap-8 mb-16">
+            <div data-aos="fade-up" data-aos-delay="100" class="glass-strong rounded-2xl p-8 text-center">
+                <div class="w-14 h-14 rounded-full bg-amber-500/10 border border-amber-500/30 flex items-center justify-center mx-auto mb-5">
+                    <svg class="w-7 h-7 text-amber-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
+                </div>
+                <h3 class="font-serif text-xl font-bold mb-3">Outcome-Based Assessment</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">Measure actual treatment results, not just process compliance. Evidence-driven quality metrics.</p>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="250" class="glass-strong rounded-2xl p-8 text-center">
+                <div class="w-14 h-14 rounded-full bg-amber-500/10 border border-amber-500/30 flex items-center justify-center mx-auto mb-5">
+                    <svg class="w-7 h-7 text-amber-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"/></svg>
+                </div>
+                <h3 class="font-serif text-xl font-bold mb-3">AI-Powered Monitoring</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">Data-driven surveillance and early warning for public health. Real-time quality tracking across clinics.</p>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="400" class="glass-strong rounded-2xl p-8 text-center">
+                <div class="w-14 h-14 rounded-full bg-amber-500/10 border border-amber-500/30 flex items-center justify-center mx-auto mb-5">
+                    <svg class="w-7 h-7 text-amber-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75zm-.375 0h.008v.015h-.008V9.75zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75zm-.375 0h.008v.015h-.008V9.75z"/></svg>
+                </div>
+                <h3 class="font-serif text-xl font-bold mb-3">Consumer Confidence</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">Transparent, verifiable standards for international trust. Building global confidence in Thai medical beauty.</p>
+            </div>
+        </div>
+
+        <!-- Radar Chart -->
+        <div class="max-w-2xl mx-auto">
+            <div data-aos="fade-up" data-aos-delay="300" class="glass-strong rounded-2xl p-8">
+                <h4 class="text-sm tracking-[0.15em] uppercase text-slate-400 font-semibold mb-6 text-center">Quality Dimensions — Current vs TMBS Target</h4>
+                <div class="chart-container" style="max-height:400px;">
+                    <canvas id="chartTMBS"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     SECTION 9: SOLUTION 3 — T-BEAUTY BRAND
+     ============================================================ -->
+<section id="tbeauty" class="snap-section min-h-screen bg-navy relative flex items-center bg-section-tbeauty">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 w-full py-20">
+        <div class="text-center mb-16">
+            <span data-aos="fade-up" class="inline-block px-4 py-1.5 rounded-full text-xs tracking-[0.2em] uppercase font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20 mb-6">
+                Solution 3 &mdash; Downstream
+            </span>
+            <h2 data-aos="fade-up" data-aos-delay="100" class="font-serif text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
+                T-Beauty <span class="gradient-text-gold">Brand</span>
+            </h2>
+            <p data-aos="fade-up" data-aos-delay="200" class="text-xl text-slate-400 max-w-3xl mx-auto">
+                Beyond Aesthetics — Positioning Thailand as the global leader in Regenerative & Anti-Aging Medicine.
+            </p>
+        </div>
+
+        <!-- 3 Pillars -->
+        <div class="grid md:grid-cols-3 gap-8 mb-16">
+            <div data-aos="fade-up" data-aos-delay="100" class="glass-strong rounded-2xl p-8 relative overflow-hidden">
+                <span class="absolute top-4 right-4 font-serif text-6xl font-bold text-white/5">01</span>
+                <div class="relative z-10">
+                    <div class="w-12 h-12 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold mb-3">Proven Results</h3>
+                    <p class="text-slate-400 leading-relaxed">Evidence-based outcomes with measurable treatment success rates. Data-driven proof of excellence.</p>
+                </div>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="250" class="glass-strong rounded-2xl p-8 relative overflow-hidden">
+                <span class="absolute top-4 right-4 font-serif text-6xl font-bold text-white/5">02</span>
+                <div class="relative z-10">
+                    <div class="w-12 h-12 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold mb-3">Safety Excellence</h3>
+                    <p class="text-slate-400 leading-relaxed">International-grade safety powered by TMBS. Setting the gold standard in medical beauty safety.</p>
+                </div>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="400" class="glass-strong rounded-2xl p-8 relative overflow-hidden">
+                <span class="absolute top-4 right-4 font-serif text-6xl font-bold text-white/5">03</span>
+                <div class="relative z-10">
+                    <div class="w-12 h-12 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold mb-3">T-Wave (Soft Power)</h3>
+                    <p class="text-slate-400 leading-relaxed">Position T-Beauty alongside K-Beauty as a global standard. Leverage Thai culture, hospitality, and wellness heritage.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Brand Recognition Chart -->
+        <div class="max-w-3xl mx-auto">
+            <div data-aos="fade-up" data-aos-delay="300" class="glass-strong rounded-2xl p-8">
+                <h4 class="text-sm tracking-[0.15em] uppercase text-slate-400 font-semibold mb-6 text-center">Brand Recognition Potential</h4>
+                <div class="chart-container" style="max-height:360px;">
+                    <canvas id="chartTBeauty"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     SECTION 10: SIX DIMENSIONS OF NATIONAL SECURITY
+     ============================================================ -->
+<section id="security" class="snap-section min-h-screen bg-navy-light relative flex items-center">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 w-full py-20">
+        <div class="text-center mb-16">
+            <p data-aos="fade-up" class="text-sm tracking-[0.3em] uppercase text-teal font-semibold mb-4">Comprehensive Framework</p>
+            <h2 data-aos="fade-up" data-aos-delay="100" class="font-serif text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
+                Six Dimensions of<br><span class="gradient-text-teal">National Security</span>
+            </h2>
+            <p data-aos="fade-up" data-aos-delay="200" class="text-xl text-slate-400 max-w-2xl mx-auto">
+                T-Beauty Hub addresses national security across all six critical dimensions.
+            </p>
+        </div>
+
+        <?php
+        $dimensions = [
+            ['icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z"/>', 'title' => 'Political & Governance', 'desc' => 'National agenda requiring cross-ministry integration and coordinated policy implementation.'],
+            ['icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>', 'title' => 'Military & Defense', 'desc' => 'Infrastructure for biosecurity — preparedness and response capability in biological crises.'],
+            ['icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"/>', 'title' => 'Economy', 'desc' => 'New S-Curve industry, FDI attraction, and building long-term economic resilience.'],
+            ['icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/>', 'title' => 'Social Psychology', 'desc' => 'Self-esteem and healthspan enhancement for the workforce and aging population.'],
+            ['icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"/>', 'title' => 'Science & Technology', 'desc' => 'R&D infrastructure development with AI-driven TMBS monitoring system.'],
+            ['icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/>', 'title' => 'Environment & Energy', 'desc' => 'Green Medical Innovation and alignment with Thailand\'s BCG Economy model.'],
+        ];
+        ?>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <?php foreach ($dimensions as $i => $d): ?>
+            <div data-aos="fade-up" data-aos-delay="<?= ($i + 1) * 100 ?>" class="glass dimension-card rounded-xl p-6">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-full bg-teal/10 border border-teal/30 flex-shrink-0 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-teal" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><?= $d['icon'] ?></svg>
+                    </div>
+                    <div>
+                        <span class="text-xs text-teal font-semibold tracking-wider uppercase">Dimension <?= $i + 1 ?></span>
+                        <h3 class="font-serif text-lg font-bold mt-1 mb-2"><?= $d['title'] ?></h3>
+                        <p class="text-sm text-slate-400 leading-relaxed"><?= $d['desc'] ?></p>
+                    </div>
+                </div>
+            </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     SECTION 11: IMPACT & EXPECTED OUTCOMES
+     ============================================================ -->
+<section id="impact" class="snap-section min-h-screen bg-navy relative flex items-center">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 w-full py-20">
+        <div class="text-center mb-16">
+            <p data-aos="fade-up" class="text-sm tracking-[0.3em] uppercase text-gold font-semibold mb-4">Expected Outcomes</p>
+            <h2 data-aos="fade-up" data-aos-delay="100" class="font-serif text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
+                Impact &<br><span class="gradient-text-gold">Transformation</span>
+            </h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <?php
+            $impacts = [
+                ['value' => '25-30B', 'unit' => 'THB', 'label' => 'Protected Industry Value', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>'],
+                ['value' => '2035', 'unit' => 'TARGET', 'label' => 'Self-Reliant Supply Chain', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/>'],
+                ['value' => '10,000+', 'unit' => 'CLINICS', 'label' => 'Under AI-Powered TMBS', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>'],
+                ['value' => 'T-Beauty', 'unit' => 'BRAND', 'label' => 'Global Brand Rivaling K-Beauty', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5a17.92 17.92 0 01-8.716-2.247m0 0A9.015 9.015 0 003 12c0-1.605.42-3.113 1.157-4.418"/>'],
+                ['value' => '6', 'unit' => 'DIMENSIONS', 'label' => 'National Security Coverage', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>'],
+                ['value' => '5-10', 'unit' => 'YEAR', 'label' => 'Strategic Roadmap Horizon', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/>'],
+            ];
+            foreach ($impacts as $i => $item): ?>
+            <div data-aos="fade-up" data-aos-delay="<?= ($i + 1) * 100 ?>" class="glass-strong rounded-2xl p-8 text-center group hover:bg-white/10 transition-all duration-300">
+                <div class="w-14 h-14 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center mx-auto mb-5 group-hover:bg-gold/20 transition-colors">
+                    <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><?= $item['icon'] ?></svg>
+                </div>
+                <div class="mb-2">
+                    <span class="font-serif text-4xl md:text-5xl font-bold gradient-text-teal counter-value" data-target="<?= $item['value'] ?>"><?= $item['value'] ?></span>
+                    <span class="block text-xs tracking-[0.2em] uppercase text-gold font-semibold mt-1"><?= $item['unit'] ?></span>
+                </div>
+                <p class="text-slate-400 text-sm"><?= $item['label'] ?></p>
+            </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     SECTION 12: CLOSING / THANK YOU
+     ============================================================ -->
+<section id="closing" class="snap-section min-h-screen relative flex items-center justify-center animated-gradient">
+    <!-- Particles -->
+    <div class="particles">
+        <?php for ($i = 0; $i < 10; $i++): ?>
+            <div class="particle"></div>
+        <?php endfor; ?>
+    </div>
+
+    <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
+        <h2 data-aos="fade-up" class="font-serif text-6xl md:text-7xl lg:text-8xl font-bold tracking-wider mb-6 gradient-text-hero">
+            T-BEAUTY HUB
+        </h2>
+        <p data-aos="fade-up" data-aos-delay="200" class="text-xl md:text-2xl text-slate-300 font-light mb-16 max-w-2xl mx-auto">
+            Securing Thailand's Beauty Industry<br>for National Prosperity
+        </p>
+
+        <!-- Summary Boxes -->
+        <div class="grid md:grid-cols-3 gap-6 mb-16 max-w-4xl mx-auto">
+            <div data-aos="fade-up" data-aos-delay="300" class="glass-strong rounded-xl p-6">
+                <span class="text-xs tracking-[0.2em] uppercase text-red-400 font-semibold">Upstream</span>
+                <h3 class="font-serif text-lg font-bold mt-2">Medical Innovation SEZ</h3>
+                <p class="text-sm text-slate-400 mt-2">Self-reliant production by 2035</p>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="400" class="glass-strong rounded-xl p-6">
+                <span class="text-xs tracking-[0.2em] uppercase text-amber-400 font-semibold">Midstream</span>
+                <h3 class="font-serif text-lg font-bold mt-2">TMBS Standard</h3>
+                <p class="text-sm text-slate-400 mt-2">AI-powered quality assurance</p>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="500" class="glass-strong rounded-xl p-6">
+                <span class="text-xs tracking-[0.2em] uppercase text-blue-400 font-semibold">Downstream</span>
+                <h3 class="font-serif text-lg font-bold mt-2">T-Beauty Brand</h3>
+                <p class="text-sm text-slate-400 mt-2">Global brand rivaling K-Beauty</p>
+            </div>
+        </div>
+
+        <!-- Author Info -->
+        <div data-aos="fade-up" data-aos-delay="600" class="space-y-2">
+            <p class="text-lg font-medium">Dr. Panthanon Thanjiranarakorn <span class="text-teal">(0485)</span></p>
+            <p class="text-sm text-slate-400">Managing Director — The Phu Bangkok Clinic</p>
+            <p class="text-sm text-slate-500">NDC Executive Program Class 3 &nbsp;|&nbsp; Group Phet (Diamond)</p>
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="700" class="mt-12">
+            <p class="text-xs tracking-[0.3em] uppercase text-slate-600">Thank You</p>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- AOS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+(function() {
+    'use strict';
+
+    // ── AOS Init ───────────────────────────────────────────────
+    AOS.init({
+        duration: 800,
+        easing: 'ease-out-cubic',
+        once: true,
+        offset: 80,
+    });
+
+    // ── Chart.js Global Config ─────────────────────────────────
+    Chart.defaults.color = '#94A3B8';
+    Chart.defaults.font.family = 'Inter';
+    Chart.defaults.font.size = 14;
+    Chart.defaults.plugins.legend.labels.usePointStyle = true;
+    Chart.defaults.plugins.legend.labels.padding = 20;
+    Chart.defaults.scale.grid.display = false;
+    Chart.defaults.scale.border.display = false;
+    Chart.defaults.elements.bar.borderRadius = 6;
+
+    const TEAL = '#14B8A6';
+    const TEAL_DARK = '#0D9488';
+    const GOLD = '#D4A843';
+    const RED = '#EF4444';
+    const RED_LIGHT = '#FCA5A5';
+    const AMBER = '#F59E0B';
+    const AMBER_LIGHT = '#FCD34D';
+    const BLUE = '#3B82F6';
+    const BLUE_LIGHT = '#93C5FD';
+    const SLATE = '#475569';
+
+    // ── Chart: Upstream (Donut) ────────────────────────────────
+    const ctxUpstream = document.getElementById('chartUpstream');
+    if (ctxUpstream) {
+        new Chart(ctxUpstream, {
+            type: 'doughnut',
+            data: {
+                labels: ['Imported', 'Domestic'],
+                datasets: [{
+                    data: [95, 5],
+                    backgroundColor: [RED, '#334155'],
+                    borderColor: ['rgba(239,68,68,0.3)', 'rgba(51,65,85,0.3)'],
+                    borderWidth: 2,
+                    hoverOffset: 8,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '68%',
+                plugins: {
+                    legend: { position: 'bottom', labels: { font: { size: 13 }, padding: 24 } },
+                    tooltip: {
+                        callbacks: {
+                            label: function(ctx) { return ctx.label + ': ' + ctx.parsed + '%'; }
+                        }
+                    }
+                }
+            },
+            plugins: [{
+                id: 'centerText',
+                afterDraw: function(chart) {
+                    const { ctx: c, width, height } = chart;
+                    c.save();
+                    c.font = 'bold 36px Playfair Display';
+                    c.fillStyle = RED;
+                    c.textAlign = 'center';
+                    c.textBaseline = 'middle';
+                    c.fillText('95%', width / 2, height / 2 - 10);
+                    c.font = '12px Inter';
+                    c.fillStyle = '#94A3B8';
+                    c.fillText('IMPORTED', width / 2, height / 2 + 18);
+                    c.restore();
+                }
+            }]
+        });
+    }
+
+    // ── Chart: Midstream (Horizontal Bar) ──────────────────────
+    const ctxMidstream = document.getElementById('chartMidstream');
+    if (ctxMidstream) {
+        new Chart(ctxMidstream, {
+            type: 'bar',
+            data: {
+                labels: ['Internationally Accredited Hospitals', 'Beauty Clinics with Certification'],
+                datasets: [{
+                    label: 'Percentage',
+                    data: [78, 12],
+                    backgroundColor: [AMBER, '#334155'],
+                    borderColor: ['rgba(245,158,11,0.3)', 'rgba(51,65,85,0.3)'],
+                    borderWidth: 1,
+                    borderRadius: 8,
+                    barThickness: 40,
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(ctx) { return ctx.parsed.x + '%'; }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        max: 100,
+                        ticks: { callback: function(v) { return v + '%'; }, font: { size: 12 } }
+                    },
+                    y: {
+                        ticks: { font: { size: 13 }, color: '#CBD5E1' }
+                    }
+                }
+            }
+        });
+    }
+
+    // ── Chart: Downstream (Grouped Bar) ────────────────────────
+    const ctxDownstream = document.getElementById('chartDownstream');
+    if (ctxDownstream) {
+        new Chart(ctxDownstream, {
+            type: 'bar',
+            data: {
+                labels: ['Thailand', 'South Korea', 'China', 'Singapore'],
+                datasets: [{
+                    label: 'Revenue (USD Billion)',
+                    data: [5.5, 4.2, 3.8, 2.1],
+                    backgroundColor: [TEAL, BLUE, '#6366F1', SLATE],
+                    borderRadius: 8,
+                    barThickness: 48,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(ctx) { return '$' + ctx.parsed.y + 'B'; }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { callback: function(v) { return '$' + v + 'B'; }, font: { size: 12 } }
+                    },
+                    x: {
+                        ticks: { font: { size: 13 }, color: '#CBD5E1' }
+                    }
+                }
+            },
+            plugins: [{
+                id: 'barLabels',
+                afterDatasetsDraw: function(chart) {
+                    const { ctx: c } = chart;
+                    const rates = ['+8%', '+15%', '+18%', '+5%'];
+                    chart.getDatasetMeta(0).data.forEach(function(bar, idx) {
+                        c.save();
+                        c.font = 'bold 11px Inter';
+                        c.fillStyle = GOLD;
+                        c.textAlign = 'center';
+                        c.fillText(rates[idx], bar.x, bar.y - 8);
+                        c.restore();
+                    });
+                }
+            }]
+        });
+    }
+
+    // ── Chart: SEZ 3D Animated Canvas ─────────────────────────
+    (function() {
+        var canvas = document.getElementById('chartSEZ3D');
+        if (!canvas) return;
+
+        var dpr = window.devicePixelRatio || 1;
+        var container = canvas.parentElement;
+
+        function resize() {
+            var w = container.clientWidth;
+            var h = container.clientHeight;
+            canvas.width = w * dpr;
+            canvas.height = h * dpr;
+            canvas.style.width = w + 'px';
+            canvas.style.height = h + 'px';
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        var c = canvas.getContext('2d');
+        var dataPoints = [
+            { year: '2025', val: 5 },
+            { year: '2027', val: 12 },
+            { year: '2029', val: 22 },
+            { year: '2031', val: 35 },
+            { year: '2033', val: 48 },
+            { year: '2035', val: 60 },
+        ];
+        var maxVal = 70;
+
+        var animProgress = 0;
+        var animStarted = false;
+        var particles = [];
+        var time = 0;
+
+        for (var pi = 0; pi < 30; pi++) {
+            particles.push({
+                t: Math.random(),
+                speed: 0.0005 + Math.random() * 0.001,
+                size: 1 + Math.random() * 2.5,
+                alpha: 0.2 + Math.random() * 0.5,
+                offset: (Math.random() - 0.5) * 30,
+            });
+        }
+
+        function getChartBounds() {
+            var w = canvas.width / dpr;
+            var h = canvas.height / dpr;
+            return {
+                left: 56,
+                right: w - 24,
+                top: 28,
+                bottom: h - 40,
+                w: w,
+                h: h,
+            };
+        }
+
+        function valToY(val, b) {
+            return b.bottom - (val / maxVal) * (b.bottom - b.top);
+        }
+
+        function idxToX(idx, b) {
+            return b.left + (idx / (dataPoints.length - 1)) * (b.right - b.left);
+        }
+
+        function getPointOnCurve(t, b) {
+            var totalLen = dataPoints.length - 1;
+            var segment = t * totalLen;
+            var idx = Math.floor(segment);
+            if (idx >= totalLen) idx = totalLen - 1;
+            var frac = segment - idx;
+
+            var p0 = idx > 0 ? idx - 1 : 0;
+            var p1 = idx;
+            var p2 = idx + 1 < dataPoints.length ? idx + 1 : idx;
+            var p3 = idx + 2 < dataPoints.length ? idx + 2 : p2;
+
+            function catmull(a, b2, c2, d, tt) {
+                return 0.5 * (
+                    (2 * b2) +
+                    (-a + c2) * tt +
+                    (2*a - 5*b2 + 4*c2 - d) * tt*tt +
+                    (-a + 3*b2 - 3*c2 + d) * tt*tt*tt
+                );
+            }
+
+            var x = catmull(idxToX(p0,b), idxToX(p1,b), idxToX(p2,b), idxToX(p3,b), frac);
+            var y = catmull(valToY(dataPoints[p0].val,b), valToY(dataPoints[p1].val,b), valToY(dataPoints[p2].val,b), valToY(dataPoints[p3].val,b), frac);
+            return { x: x, y: y };
+        }
+
+        function drawGrid(b) {
+            c.save();
+            c.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            var gridSteps = [0, 10, 20, 30, 40, 50, 60, 70];
+            gridSteps.forEach(function(val) {
+                var y = valToY(val, b);
+                c.beginPath();
+                c.moveTo(b.left, y);
+                c.lineTo(b.right, y);
+                c.strokeStyle = 'rgba(148,163,184,0.06)';
+                c.lineWidth = 1;
+                c.stroke();
+
+                c.font = '11px Inter';
+                c.fillStyle = 'rgba(148,163,184,0.4)';
+                c.textAlign = 'right';
+                c.textBaseline = 'middle';
+                c.fillText(val + '%', b.left - 10, y);
+            });
+
+            dataPoints.forEach(function(dp, idx) {
+                var x = idxToX(idx, b);
+                c.beginPath();
+                c.moveTo(x, b.top);
+                c.lineTo(x, b.bottom);
+                c.strokeStyle = 'rgba(148,163,184,0.04)';
+                c.lineWidth = 1;
+                c.stroke();
+
+                c.font = '12px Inter';
+                c.fillStyle = 'rgba(203,213,225,0.7)';
+                c.textAlign = 'center';
+                c.textBaseline = 'top';
+                c.fillText(dp.year, x, b.bottom + 10);
+            });
+
+            c.restore();
+        }
+
+        function drawAreaAndLine(b, progress) {
+            c.save();
+            c.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            var steps = Math.floor(progress * 100);
+            if (steps < 2) { c.restore(); return; }
+
+            var pts = [];
+            for (var i = 0; i <= steps; i++) {
+                var t = i / 100;
+                pts.push(getPointOnCurve(t, b));
+            }
+
+            var areaGrad = c.createLinearGradient(0, b.top, 0, b.bottom);
+            areaGrad.addColorStop(0, 'rgba(20,184,166,0.20)');
+            areaGrad.addColorStop(0.5, 'rgba(20,184,166,0.08)');
+            areaGrad.addColorStop(1, 'rgba(20,184,166,0.0)');
+
+            c.beginPath();
+            c.moveTo(pts[0].x, b.bottom);
+            pts.forEach(function(p) { c.lineTo(p.x, p.y); });
+            c.lineTo(pts[pts.length - 1].x, b.bottom);
+            c.closePath();
+            c.fillStyle = areaGrad;
+            c.fill();
+
+            var secondArea = c.createLinearGradient(0, b.top, 0, b.bottom);
+            secondArea.addColorStop(0, 'rgba(20,184,166,0.06)');
+            secondArea.addColorStop(1, 'rgba(20,184,166,0.0)');
+            c.beginPath();
+            c.moveTo(pts[0].x, b.bottom + 6);
+            pts.forEach(function(p) { c.lineTo(p.x, p.y + 6); });
+            c.lineTo(pts[pts.length - 1].x, b.bottom + 6);
+            c.closePath();
+            c.fillStyle = secondArea;
+            c.fill();
+
+            c.beginPath();
+            c.moveTo(pts[0].x, pts[0].y);
+            for (var j = 1; j < pts.length; j++) {
+                c.lineTo(pts[j].x, pts[j].y);
+            }
+            c.strokeStyle = 'rgba(20,184,166,0.15)';
+            c.lineWidth = 8;
+            c.lineCap = 'round';
+            c.lineJoin = 'round';
+            c.stroke();
+
+            c.beginPath();
+            c.moveTo(pts[0].x, pts[0].y);
+            for (var k = 1; k < pts.length; k++) {
+                c.lineTo(pts[k].x, pts[k].y);
+            }
+            c.strokeStyle = '#14B8A6';
+            c.lineWidth = 3;
+            c.lineCap = 'round';
+            c.lineJoin = 'round';
+            c.stroke();
+
+            c.restore();
+        }
+
+        function drawDataPoints(b, progress) {
+            c.save();
+            c.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            dataPoints.forEach(function(dp, idx) {
+                var t = idx / (dataPoints.length - 1);
+                if (t > progress) return;
+
+                var x = idxToX(idx, b);
+                var y = valToY(dp.val, b);
+                var pulse = 1 + 0.15 * Math.sin(time * 3 + idx);
+
+                c.beginPath();
+                c.arc(x, y, 12 * pulse, 0, Math.PI * 2);
+                c.fillStyle = 'rgba(20,184,166,0.08)';
+                c.fill();
+
+                c.beginPath();
+                c.arc(x, y, 6, 0, Math.PI * 2);
+                c.fillStyle = '#0F172A';
+                c.fill();
+                c.beginPath();
+                c.arc(x, y, 4.5, 0, Math.PI * 2);
+                c.fillStyle = '#14B8A6';
+                c.fill();
+
+                var labelAlpha = Math.min(1, (progress - t) * 6);
+                c.globalAlpha = labelAlpha;
+                c.font = 'bold 13px Inter';
+                c.textAlign = 'center';
+
+                if (idx === dataPoints.length - 1) {
+                    c.fillStyle = '#D4A843';
+                    c.font = 'bold 16px Inter';
+                    c.fillText(dp.val + '%', x, y - 20);
+                    c.font = '10px Inter';
+                    c.fillStyle = 'rgba(212,168,67,0.7)';
+                    c.fillText('TARGET', x, y - 36);
+                } else if (idx === 0) {
+                    c.fillStyle = '#EF4444';
+                    c.fillText(dp.val + '%', x, y - 18);
+                } else {
+                    c.fillStyle = 'rgba(203,213,225,0.6)';
+                    c.fillText(dp.val + '%', x, y - 18);
+                }
+                c.globalAlpha = 1;
+            });
+
+            c.restore();
+        }
+
+        function drawParticles(b, progress) {
+            c.save();
+            c.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            particles.forEach(function(p) {
+                if (p.t > progress) return;
+                var pt = getPointOnCurve(p.t, b);
+                c.beginPath();
+                c.arc(pt.x, pt.y + p.offset * 0.5, p.size, 0, Math.PI * 2);
+                var flickerAlpha = p.alpha * (0.5 + 0.5 * Math.sin(time * 5 + p.t * 20));
+                c.fillStyle = 'rgba(20,184,166,' + flickerAlpha + ')';
+                c.fill();
+            });
+
+            c.restore();
+        }
+
+        function draw() {
+            time += 0.016;
+            c.clearRect(0, 0, canvas.width, canvas.height);
+            var b = getChartBounds();
+
+            drawGrid(b);
+
+            if (animStarted) {
+                animProgress = Math.min(1, animProgress + 0.008);
+            }
+
+            drawAreaAndLine(b, animProgress);
+            drawParticles(b, animProgress);
+            drawDataPoints(b, animProgress);
+
+            particles.forEach(function(p) {
+                p.t += p.speed;
+                if (p.t > 1) p.t = 0;
+            });
+
+            requestAnimationFrame(draw);
+        }
+
+        var sezObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting && !animStarted) {
+                    animStarted = true;
+                    sezObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+        sezObserver.observe(canvas);
+
+        draw();
+    })();
+
+    // ── Chart: TMBS (Radar) ────────────────────────────────────
+    const ctxTMBS = document.getElementById('chartTMBS');
+    if (ctxTMBS) {
+        new Chart(ctxTMBS, {
+            type: 'radar',
+            data: {
+                labels: ['Treatment Outcomes', 'Safety Compliance', 'Patient Satisfaction', 'Digital Monitoring', 'International Standards'],
+                datasets: [
+                    {
+                        label: 'Current State',
+                        data: [35, 40, 50, 15, 30],
+                        borderColor: '#475569',
+                        backgroundColor: 'rgba(71,85,105,0.15)',
+                        borderWidth: 2,
+                        pointBackgroundColor: '#475569',
+                        pointBorderColor: '#0F172A',
+                        pointBorderWidth: 2,
+                        pointRadius: 5,
+                    },
+                    {
+                        label: 'TMBS Target',
+                        data: [85, 90, 88, 85, 92],
+                        borderColor: TEAL,
+                        backgroundColor: 'rgba(20,184,166,0.12)',
+                        borderWidth: 2,
+                        pointBackgroundColor: TEAL,
+                        pointBorderColor: '#0F172A',
+                        pointBorderWidth: 2,
+                        pointRadius: 5,
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { font: { size: 13 }, padding: 24 }
+                    }
+                },
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: { display: false },
+                        grid: { color: 'rgba(148,163,184,0.1)' },
+                        angleLines: { color: 'rgba(148,163,184,0.1)' },
+                        pointLabels: { font: { size: 12 }, color: '#CBD5E1' }
+                    }
+                }
+            }
+        });
+    }
+
+    // ── Chart: T-Beauty Brand (Bar) ────────────────────────────
+    const ctxTBeauty = document.getElementById('chartTBeauty');
+    if (ctxTBeauty) {
+        new Chart(ctxTBeauty, {
+            type: 'bar',
+            data: {
+                labels: ['K-Beauty (Korea)', 'J-Beauty (Japan)', 'T-Beauty (Current)', 'T-Beauty (Target)'],
+                datasets: [{
+                    label: 'Brand Recognition %',
+                    data: [85, 60, 25, 70],
+                    backgroundColor: [BLUE, SLATE, '#334155', GOLD],
+                    borderColor: [BLUE_LIGHT, '#64748B', '#475569', '#F0C45A'],
+                    borderWidth: 1,
+                    borderRadius: 8,
+                    barThickness: 48,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(ctx) { return ctx.parsed.y + '% Recognition'; }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: { callback: function(v) { return v + '%'; }, font: { size: 12 } }
+                    },
+                    x: {
+                        ticks: { font: { size: 12 }, color: '#CBD5E1' }
+                    }
+                }
+            },
+            plugins: [{
+                id: 'brandLabels',
+                afterDatasetsDraw: function(chart) {
+                    const { ctx: c } = chart;
+                    const values = [85, 60, 25, 70];
+                    chart.getDatasetMeta(0).data.forEach(function(bar, idx) {
+                        c.save();
+                        c.font = 'bold 13px Inter';
+                        c.fillStyle = idx === 3 ? GOLD : '#CBD5E1';
+                        c.textAlign = 'center';
+                        c.fillText(values[idx] + '%', bar.x, bar.y - 8);
+                        c.restore();
+                    });
+                }
+            }]
+        });
+    }
+
+    // ── Dot Navigation Active State ────────────────────────────
+    var dotNav = document.getElementById('dotNav');
+    var dots = dotNav ? dotNav.querySelectorAll('a') : [];
+    var sectionIds = [];
+
+    dots.forEach(function(dot) {
+        sectionIds.push(dot.getAttribute('data-section'));
+    });
+
+    function updateDots() {
+        var scrollY = window.scrollY;
+        var windowH = window.innerHeight;
+        var current = '';
+
+        sectionIds.forEach(function(id) {
+            var el = document.getElementById(id);
+            if (el) {
+                var top = el.offsetTop;
+                if (scrollY >= top - windowH * 0.4) {
+                    current = id;
+                }
+            }
+        });
+
+        dots.forEach(function(dot) {
+            if (dot.getAttribute('data-section') === current) {
+                dot.classList.add('active');
+            } else {
+                dot.classList.remove('active');
+            }
+        });
+    }
+
+    window.addEventListener('scroll', updateDots, { passive: true });
+    updateDots();
+
+    // ── Smooth scroll for dot nav ──────────────────────────────
+    dots.forEach(function(dot) {
+        dot.addEventListener('click', function(e) {
+            e.preventDefault();
+            var target = document.getElementById(this.getAttribute('data-section'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+
+    // ── Animated Counters (Intersection Observer) ──────────────
+    function animateCounter(el) {
+        var target = el.getAttribute('data-target');
+        if (!target) return;
+
+        var isNumeric = /^[\d,.]+$/.test(target.replace(/[+-]/g, ''));
+        if (!isNumeric) return;
+
+        var cleanNum = parseFloat(target.replace(/,/g, ''));
+        if (isNaN(cleanNum)) return;
+
+        var duration = 1500;
+        var start = 0;
+        var startTime = null;
+        var hasComma = target.indexOf(',') !== -1;
+
+        function step(ts) {
+            if (!startTime) startTime = ts;
+            var progress = Math.min((ts - startTime) / duration, 1);
+            var eased = 1 - Math.pow(1 - progress, 3);
+            var current = Math.floor(eased * cleanNum);
+
+            if (hasComma) {
+                el.textContent = current.toLocaleString() + (target.endsWith('+') ? '+' : '');
+            } else {
+                el.textContent = current + (target.endsWith('+') ? '+' : '');
+            }
+
+            if (progress < 1) {
+                requestAnimationFrame(step);
+            } else {
+                el.textContent = target;
+            }
+        }
+
+        requestAnimationFrame(step);
+    }
+
+    var counterObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                animateCounter(entry.target);
+                counterObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.counter-value').forEach(function(el) {
+        counterObserver.observe(el);
+    });
+
+})();
+</script>
+
+</body>
+</html>
